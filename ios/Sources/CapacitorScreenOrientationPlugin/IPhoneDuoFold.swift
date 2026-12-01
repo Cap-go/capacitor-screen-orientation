@@ -16,9 +16,9 @@ final class IPhoneDuoFold: NSObject {
     private var hingeRadians: Double?
     private var onChange: (() -> Void)?
 
-#if canImport(UIKit, _version: 9127.0.85)
-    private var interaction: UIHingeInteraction?
-#endif
+    // Stored properties cannot carry @available, so keep the iOS 27.1 UIHingeInteraction
+    // behind the UIInteraction protocol (iOS 11+) and only create it under #available(iOS 27.1, *).
+    private var interaction: UIInteraction?
 
     private override init() {
         if duoFoldSDKCompiled {
